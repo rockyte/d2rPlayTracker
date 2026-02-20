@@ -648,7 +648,7 @@
     position: relative;
     padding: 16px 0 16px 24px;
     border-left: 2px solid var(--card-border);
-    margin-left: 8px;
+    margin-left: 28px;
   }
   .zone-step:last-child { border-left-color: transparent; }
   .zone-step::before {
@@ -813,11 +813,331 @@
     transition: all 0.2s;
   }
   .reset-btn:hover { color: var(--blood-red); border-color: var(--blood-red); }
+
+  /* ═══ SCROLL TO TOP ═══ */
+  .scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    background: var(--darker-bg);
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+  }
+  .scroll-top-btn:hover { background: var(--card-bg); border-color: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.2); }
+  .scroll-top-btn.visible { display: flex; }
+
+  /* ═══ EXPORT/IMPORT ═══ */
+  .data-controls {
+    display: flex;
+    gap: 4px;
+    padding: 6px 8px;
+    flex-wrap: wrap;
+  }
+  .data-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .data-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
+  .data-btn.import { color: var(--waypoint-blue); }
+  .data-btn.import:hover { border-color: var(--waypoint-blue); }
+
+  /* ═══ CONFIRM DIALOG ═══ */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .confirm-dialog {
+    background: var(--card-bg);
+    border: 1px solid var(--gold-dim);
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+  .confirm-dialog h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .confirm-dialog p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .confirm-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .confirm-actions button {
+    padding: 8px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--card-border);
+    transition: all 0.2s;
+  }
+  .confirm-cancel {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .confirm-cancel:hover { color: var(--bone-white); border-color: var(--text-secondary); }
+  .confirm-yes {
+    background: rgba(139,0,0,0.2);
+    color: var(--blood-red);
+    border-color: var(--blood-red);
+  }
+  .confirm-yes:hover { background: rgba(139,0,0,0.4); }
+
+  /* ═══ RUNE UPGRADE INDICATOR ═══ */
+  .rune-upgrade {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    font-size: 8px;
+    color: var(--gold-bright);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+  }
+  .rune-cell.can-upgrade .rune-upgrade { display: flex; }
+  .rune-cell.can-upgrade { border-color: var(--gold-dim); }
+
+  /* ═══ ACT NAV ACTIVE STATE ═══ */
+  .act-nav a.active {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    box-shadow: 0 0 8px rgba(201,168,76,0.15);
+  }
+
+  /* ═══ ZONE CHECKMARKS ═══ */
+  .zone-check {
+    position: absolute;
+    left: -28px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--card-border);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: transparent;
+    transition: all 0.2s;
+    background: var(--card-bg);
+    z-index: 5;
+  }
+  .zone-check:hover { border-color: var(--gold-dim); }
+  .zone-check.checked {
+    border-color: var(--rune-owned);
+    background: rgba(76,175,80,0.15);
+    color: var(--rune-owned);
+  }
+
+  /* ═══ CUBE RECIPES PANEL ═══ */
+  .cube-recipe {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+  }
+  .cube-recipe:last-child { border-bottom: none; }
+  .cube-recipe-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .cube-recipe-formula {
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .cube-recipe-result {
+    color: var(--waypoint-blue);
+    font-size: 9px;
+    margin-top: 2px;
+  }
+  .cube-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 8px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cube-category::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+  }
+
+  /* ═══ MERC GUIDE ═══ */
+  .merc-card {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .merc-card:last-child { border-bottom: none; }
+  .merc-act {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+  .merc-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .merc-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .merc-aura {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--waypoint-blue);
+    margin-top: 3px;
+  }
+  .merc-recommended {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(76,175,80,0.1);
+    color: var(--rune-owned);
+    border: 1px solid rgba(76,175,80,0.25);
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  /* ═══ BREAKPOINT TABLES ═══ */
+  .bp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    margin: 4px 0;
+  }
+  .bp-table th {
+    text-align: left;
+    padding: 4px 6px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--card-border);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .bp-table td {
+    padding: 3px 6px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+  }
+  .bp-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .bp-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 6px 8px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bp-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+  }
+
+  /* ═══ TOAST NOTIFICATION ═══ */
+  .toast {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--card-bg);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    z-index: 400;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1100px) {
+    .scroll-top-btn { bottom: 70px; right: 16px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileSidebars()"></div>
+<div id="confirmOverlay"></div>
+<div class="toast" id="toast"></div>
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Scroll to top" title="Back to top">&#8593;</button>
+<input type="file" id="importFileInput" accept=".json" style="display:none" onchange="handleImportFile(event)">
 
 <!-- ═══ HEADER ═══ -->
 <header class="hero">
@@ -858,7 +1178,7 @@
           <!-- Populated by JS -->
         </div>
         <div class="rune-inv-summary" id="runeSummary">Click runes to add to inventory</div>
-        <button class="reset-btn" onclick="resetRunes()">Reset Runes</button>
+        <button class="reset-btn" onclick="confirmReset('runes')">Reset Runes</button>
       </div>
     </div>
 
@@ -873,17 +1193,65 @@
       </div>
     </div>
 
+    <!-- CUBE RECIPES -->
+    <div class="panel collapsed" id="cubePanel">
+      <div class="panel-header" onclick="togglePanel('cubePanel')">
+        <span class="panel-title">&#x2726; Cube Recipes</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body" id="cubeRecipeList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- MERCENARY GUIDE -->
+    <div class="panel collapsed" id="mercPanel">
+      <div class="panel-header" onclick="togglePanel('mercPanel')">
+        <span class="panel-title">&#x2694; Mercenary Guide</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body" id="mercList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- BREAKPOINTS -->
+    <div class="panel collapsed" id="bpPanel">
+      <div class="panel-header" onclick="togglePanel('bpPanel')">
+        <span class="panel-title">&#x26A1; Breakpoints</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body" id="bpList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- EXPORT / IMPORT -->
+    <div class="panel" id="dataPanel">
+      <div class="panel-header" onclick="togglePanel('dataPanel')">
+        <span class="panel-title">&#x1F4BE; Save / Load</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="data-controls">
+          <button class="data-btn" onclick="exportData()" title="Download all progress as JSON">Export</button>
+          <button class="data-btn import" onclick="document.getElementById('importFileInput').click()" title="Load progress from JSON file">Import</button>
+        </div>
+      </div>
+    </div>
+
   </aside>
 
   <!-- ═══════ CENTER: MAIN GUIDE ═══════ -->
   <main class="center-column">
 
-    <nav class="act-nav">
-      <a href="#act1">Act I</a>
-      <a href="#act2">Act II</a>
-      <a href="#act3">Act III</a>
-      <a href="#act4">Act IV</a>
-      <a href="#act5">Act V</a>
+    <nav class="act-nav" id="actNav">
+      <a href="#act1" data-act="1">Act I</a>
+      <a href="#act2" data-act="2">Act II</a>
+      <a href="#act3" data-act="3">Act III</a>
+      <a href="#act4" data-act="4">Act IV</a>
+      <a href="#act5" data-act="5">Act V</a>
+      <a href="#" onclick="toggleAllActs(event)" id="toggleAllBtn" title="Expand/Collapse All">All ▼</a>
     </nav>
 
     <!-- ══════════ ACT 1 ══════════ -->
@@ -1021,7 +1389,7 @@
         <div class="qt-progress-text" id="questProgressText">0 / 0 complete</div>
       </div>
     </div>
-    <button class="reset-btn" onclick="resetQuests()" style="margin:0 8px 12px;">Reset Quest Progress</button>
+    <button class="reset-btn" onclick="confirmReset('quests')" style="margin:0 8px 12px;">Reset Quest Progress</button>
   </aside>
 
 </div>
@@ -1103,20 +1471,113 @@ const QUESTS = [
 const ACT_COLORS = { 1:'var(--act1-color)', 2:'var(--act2-color)', 3:'var(--act3-color)', 4:'var(--act4-color)', 5:'var(--act5-color)' };
 
 // ═══════════════════════════════════════════════════
+// CUBE RECIPES DATA
+// ═══════════════════════════════════════════════════
+const CUBE_RECIPES = [
+  { category: 'Rune Upgrades', recipes: [
+    { name: '3 El → Eld', formula: '3 El Runes', result: '1 Eld Rune' },
+    { name: '3 Eld → Tir', formula: '3 Eld Runes', result: '1 Tir Rune' },
+    { name: '3 Tir → Nef', formula: '3 Tir Runes', result: '1 Nef Rune' },
+    { name: '3 Nef → Eth', formula: '3 Nef Runes', result: '1 Eth Rune' },
+    { name: '3 Eth → Ith', formula: '3 Eth Runes', result: '1 Ith Rune' },
+    { name: '3 Ith → Tal', formula: '3 Ith Runes', result: '1 Tal Rune' },
+    { name: '3 Tal → Ral', formula: '3 Tal Runes', result: '1 Ral Rune' },
+    { name: '3 Ral → Ort', formula: '3 Ral Runes', result: '1 Ort Rune' },
+    { name: '3 Ort → Thul', formula: '3 Ort Runes', result: '1 Thul Rune' },
+    { name: '3 Thul → Amn', formula: '3 Thul Runes + Chipped Topaz', result: '1 Amn Rune' },
+    { name: '3 Amn → Sol', formula: '3 Amn Runes + Chipped Amethyst', result: '1 Sol Rune' },
+    { name: '3 Sol → Shael', formula: '3 Sol Runes + Chipped Sapphire', result: '1 Shael Rune' },
+    { name: '3 Shael → Dol', formula: '3 Shael Runes + Chipped Ruby', result: '1 Dol Rune' },
+  ]},
+  { category: 'Socket Recipes', recipes: [
+    { name: 'Add Sockets (Weapon)', formula: 'Ral + Amn + Amethyst + Normal Weapon', result: '1-6 sockets (random)' },
+    { name: 'Add Sockets (Armor)', formula: 'Tal + Thul + Topaz + Normal Armor', result: '1-4 sockets (random)' },
+    { name: 'Add Sockets (Helm)', formula: 'Ral + Thul + Sapphire + Normal Helm', result: '1-3 sockets (random)' },
+    { name: 'Add Sockets (Shield)', formula: 'Tal + Amn + Ruby + Normal Shield', result: '1-4 sockets (random)' },
+  ]},
+  { category: 'Gem Upgrades', recipes: [
+    { name: 'Upgrade Gem', formula: '3 Gems of same type & quality', result: 'Next quality gem' },
+  ]},
+  { category: 'Useful Recipes', recipes: [
+    { name: 'Reroll Magic Item', formula: '3 Magic Items (same type)', result: 'New random magic item' },
+    { name: 'Rare → Magic', formula: 'Rare Item + Stone of Jordan', result: 'Rerolled magic ring' },
+    { name: 'Rejuv Potion', formula: '3 Health + 3 Mana Potions', result: 'Full Rejuvenation Potion' },
+    { name: 'Token of Absolution', formula: 'Twisted Essence + Charged Essence + Burning Essence + Festering Essence', result: 'Respec token (Hell only)' },
+  ]},
+];
+
+// ═══════════════════════════════════════════════════
+// MERCENARY DATA
+// ═══════════════════════════════════════════════════
+const MERCS = [
+  { act: 1, name: 'Rogue Scout', type: 'Ranged (Bow)', auras: 'Fire Arrow or Cold Arrow', desc: 'Ranged support. Fire or cold elemental arrows. Falls off in damage later but provides useful crowd control early.', recommended: false },
+  { act: 2, name: 'Desert Mercenary', type: 'Melee (Polearm/Spear)', auras: 'Prayer / Defiance / Blessed Aim (Normal) | Thorns / Holy Freeze / Might (Nightmare)', desc: 'The best merc for most builds. Holy Freeze (NM) slows enemies. Might (NM) boosts physical damage. Can equip Insight runeword for Meditation aura.', recommended: true },
+  { act: 3, name: 'Iron Wolf', type: 'Caster (Sword + Shield)', auras: 'Fire / Cold / Lightning spells', desc: 'Elemental caster. Fragile but provides ranged support. Rarely used — low damage and survivability compared to Act 2 merc.', recommended: false },
+  { act: 5, name: 'Barbarian', type: 'Melee (Sword)', auras: 'Bash / Stun', desc: 'Tanky melee fighter with Bash for crowd control. Can dual-wield. Good survivability but lacks the aura utility of Act 2 mercs.', recommended: false },
+];
+
+// ═══════════════════════════════════════════════════
+// BREAKPOINT DATA
+// ═══════════════════════════════════════════════════
+const BREAKPOINTS = {
+  fcr: {
+    title: 'Faster Cast Rate (FCR)',
+    classes: [
+      { name: 'Sorceress', frames: '13→12→11→10→9→8→7', bps: '0 / 9 / 20 / 37 / 63 / 105 / 200' },
+      { name: 'Paladin', frames: '15→14→13→12→11→10→9', bps: '0 / 9 / 18 / 30 / 48 / 75 / 125' },
+      { name: 'Necromancer', frames: '15→14→13→12→11→10→9', bps: '0 / 9 / 18 / 30 / 48 / 75 / 125' },
+      { name: 'Amazon', frames: '19→18→17→16→15→14', bps: '0 / 7 / 14 / 22 / 32 / 48 / 68' },
+      { name: 'Druid (Human)', frames: '18→17→16→15→14→13', bps: '0 / 4 / 10 / 19 / 30 / 46 / 68' },
+      { name: 'Barbarian', frames: '13→12→11→10→9', bps: '0 / 9 / 20 / 37 / 63 / 105' },
+      { name: 'Assassin', frames: '16→15→14→13→12→11', bps: '0 / 8 / 16 / 27 / 42 / 65 / 102' },
+    ]
+  },
+  fhr: {
+    title: 'Faster Hit Recovery (FHR)',
+    common: [
+      { name: 'Sorceress', bps: '0 / 5 / 9 / 14 / 20 / 30 / 42 / 60 / 86 / 142 / 280' },
+      { name: 'Paladin', bps: '0 / 7 / 15 / 27 / 48 / 86 / 200' },
+      { name: 'Amazon', bps: '0 / 6 / 13 / 20 / 32 / 52 / 86 / 174 / 600' },
+      { name: 'Necromancer', bps: '0 / 5 / 10 / 16 / 26 / 39 / 56 / 86 / 152 / 377' },
+    ]
+  },
+  ias: {
+    title: 'Increased Attack Speed (IAS)',
+    note: 'IAS breakpoints vary by weapon type and skill. Key thresholds for common weapons:',
+    examples: [
+      { name: 'Phase Blade (base -30)', bps: 'Very fast base — low IAS needed' },
+      { name: 'Crystal Sword (base 0)', bps: 'Moderate IAS needed for fast attacks' },
+      { name: 'Polearms (base 0-20)', bps: 'Slow base — merc benefits from IAS on gear' },
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════════
+// RUNE UPGRADE MAP (for 3-to-1 recipes)
+// ═══════════════════════════════════════════════════
+const RUNE_UPGRADE_MAP = {};
+for (let i = 0; i < RUNES.length - 1; i++) {
+  RUNE_UPGRADE_MAP[RUNES[i].id] = { target: RUNES[i + 1].id, cost: 3 };
+}
+
+// ═══════════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════════
 let runeInventory = {};
 let questCompletion = {};
+let zoneCompletion = {};
 
 function loadState() {
   try {
     runeInventory = JSON.parse(localStorage.getItem('d2r_runes') || '{}');
     questCompletion = JSON.parse(localStorage.getItem('d2r_quests') || '{}');
-  } catch(e) { runeInventory = {}; questCompletion = {}; }
+    zoneCompletion = JSON.parse(localStorage.getItem('d2r_zones') || '{}');
+  } catch(e) { runeInventory = {}; questCompletion = {}; zoneCompletion = {}; }
 }
 
 function saveRunes() { try { localStorage.setItem('d2r_runes', JSON.stringify(runeInventory)); } catch(e){} }
 function saveQuests() { try { localStorage.setItem('d2r_quests', JSON.stringify(questCompletion)); } catch(e){} }
+function saveZones() { try { localStorage.setItem('d2r_zones', JSON.stringify(zoneCompletion)); } catch(e){} }
 
 // ═══════════════════════════════════════════════════
 // RUNE GRID
@@ -1126,13 +1587,18 @@ function renderRuneGrid() {
   grid.innerHTML = RUNES.map(r => {
     const count = runeInventory[r.id] || 0;
     const owned = count > 0;
-    return `<div class="rune-cell ${owned ? 'owned' : ''}" data-rune="${r.id}" onclick="addRune('${r.id}')">
+    const upgrade = RUNE_UPGRADE_MAP[r.id];
+    const canUpgrade = upgrade && count >= upgrade.cost;
+    const targetRune = canUpgrade ? RUNES.find(x => x.id === upgrade.target) : null;
+    const upgradeTitle = targetRune ? `Cube 3 → ${targetRune.name}` : '';
+    return `<div class="rune-cell ${owned ? 'owned' : ''} ${canUpgrade ? 'can-upgrade' : ''}" data-rune="${r.id}" onclick="addRune('${r.id}')" role="button" tabindex="0" aria-label="${r.name} rune: ${count} owned${canUpgrade ? ', can upgrade' : ''}">
+      <span class="rune-upgrade" title="${upgradeTitle}">⬆</span>
       <span class="rune-count">${count > 1 ? count : (count === 1 ? '1' : '')}</span>
       <span class="rune-symbol">${r.symbol}</span>
       <span class="rune-label">${r.name}</span>
       <div class="rune-controls" onclick="event.stopPropagation()">
-        <button class="rune-btn" onclick="removeRune('${r.id}')" title="Remove">−</button>
-        <button class="rune-btn" onclick="addRune('${r.id}')" title="Add">+</button>
+        <button class="rune-btn" onclick="removeRune('${r.id}')" title="Remove" aria-label="Remove ${r.name}">−</button>
+        ${canUpgrade ? `<button class="rune-btn" onclick="upgradeRune('${r.id}')" title="${upgradeTitle}" aria-label="Upgrade ${r.name}" style="color:var(--gold-bright)">⬆</button>` : `<button class="rune-btn" onclick="addRune('${r.id}')" title="Add" aria-label="Add ${r.name}">+</button>`}
       </div>
     </div>`;
   }).join('');
@@ -1145,6 +1611,16 @@ function renderRuneGrid() {
 function addRune(id) { runeInventory[id] = (runeInventory[id] || 0) + 1; saveRunes(); renderRuneGrid(); renderRunewords(); }
 function removeRune(id) { if (runeInventory[id] > 0) { runeInventory[id]--; if (runeInventory[id] === 0) delete runeInventory[id]; } saveRunes(); renderRuneGrid(); renderRunewords(); }
 function resetRunes() { runeInventory = {}; saveRunes(); renderRuneGrid(); renderRunewords(); }
+function upgradeRune(id) {
+  const upgrade = RUNE_UPGRADE_MAP[id];
+  if (!upgrade || (runeInventory[id] || 0) < upgrade.cost) return;
+  runeInventory[id] -= upgrade.cost;
+  if (runeInventory[id] <= 0) delete runeInventory[id];
+  runeInventory[upgrade.target] = (runeInventory[upgrade.target] || 0) + 1;
+  saveRunes(); renderRuneGrid(); renderRunewords();
+  const targetName = RUNES.find(r => r.id === upgrade.target)?.name || upgrade.target;
+  showToast(`Upgraded 3 runes → ${targetName}`);
+}
 
 // ═══════════════════════════════════════════════════
 // RUNEWORD BUILDER
@@ -1197,7 +1673,7 @@ function renderQuestTracker() {
       html += `<div class="qt-act-label" style="color:${ACT_COLORS[q.act]}">Act ${q.act}</div>`;
     }
     const done = questCompletion[q.id] || false;
-    html += `<div class="quest-tracker-item ${done ? 'completed' : ''}" onclick="toggleQuest('${q.id}')">
+    html += `<div class="quest-tracker-item ${done ? 'completed' : ''}" onclick="toggleQuest('${q.id}')" role="checkbox" aria-checked="${done}" tabindex="0" aria-label="${q.name}: ${q.reward}" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleQuest('${q.id}')}">
       <div class="qt-checkbox">${done ? '✓' : ''}</div>
       <div class="qt-info">
         <div class="qt-name">${q.name}</div>
@@ -1245,7 +1721,7 @@ function toggleVideo(header) {
 function togglePanel(id) { document.getElementById(id).classList.toggle('collapsed'); }
 
 // Smooth scroll nav
-document.querySelectorAll('.act-nav a').forEach(link => {
+document.querySelectorAll('.act-nav a[data-act]').forEach(link => {
   link.addEventListener('click', function(e) {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
@@ -1281,12 +1757,271 @@ function closeMobileSidebars() {
 }
 
 // ═══════════════════════════════════════════════════
+// EXPAND / COLLAPSE ALL ACTS
+// ═══════════════════════════════════════════════════
+function toggleAllActs(e) {
+  e.preventDefault();
+  const acts = document.querySelectorAll('.act');
+  const allOpen = [...acts].every(a => a.classList.contains('open'));
+  acts.forEach(a => { allOpen ? a.classList.remove('open') : a.classList.add('open'); });
+  document.getElementById('toggleAllBtn').textContent = allOpen ? 'All ▼' : 'All ▲';
+}
+
+// ═══════════════════════════════════════════════════
+// SCROLL TO TOP
+// ═══════════════════════════════════════════════════
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 400) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+}, { passive: true });
+
+// ═══════════════════════════════════════════════════
+// ACTIVE ACT HIGHLIGHTING (IntersectionObserver)
+// ═══════════════════════════════════════════════════
+function setupActObserver() {
+  const navLinks = document.querySelectorAll('.act-nav a[data-act]');
+  const acts = document.querySelectorAll('.act[data-act]');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const actNum = entry.target.dataset.act;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.act === actNum);
+        });
+      }
+    });
+  }, { rootMargin: '-100px 0px -60% 0px', threshold: 0 });
+
+  acts.forEach(act => observer.observe(act));
+}
+
+// ═══════════════════════════════════════════════════
+// INLINE ZONE CHECKMARKS
+// ═══════════════════════════════════════════════════
+function addZoneCheckmarks() {
+  document.querySelectorAll('.zone-step').forEach((step, i) => {
+    const zoneId = 'zone_' + i;
+    const checked = zoneCompletion[zoneId] || false;
+    const check = document.createElement('div');
+    check.className = 'zone-check' + (checked ? ' checked' : '');
+    check.textContent = checked ? '✓' : '';
+    check.setAttribute('role', 'checkbox');
+    check.setAttribute('aria-checked', checked);
+    check.setAttribute('tabindex', '0');
+    check.setAttribute('aria-label', 'Mark zone as visited');
+    check.onclick = function(e) {
+      e.stopPropagation();
+      zoneCompletion[zoneId] = !zoneCompletion[zoneId];
+      saveZones();
+      this.classList.toggle('checked');
+      const isChecked = this.classList.contains('checked');
+      this.textContent = isChecked ? '✓' : '';
+      this.setAttribute('aria-checked', isChecked);
+    };
+    check.onkeydown = function(e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.click(); }
+    };
+    step.prepend(check);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// CONFIRM DIALOG
+// ═══════════════════════════════════════════════════
+function confirmReset(type) {
+  const overlay = document.getElementById('confirmOverlay');
+  const label = type === 'runes' ? 'Rune Inventory' : 'Quest Progress';
+  overlay.innerHTML = `<div class="confirm-overlay" onclick="if(event.target===this)dismissConfirm()">
+    <div class="confirm-dialog">
+      <h3>Reset ${label}?</h3>
+      <p>This will permanently erase all your ${label.toLowerCase()} data. This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" onclick="dismissConfirm()">Cancel</button>
+        <button class="confirm-yes" onclick="doReset('${type}')">Reset</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function dismissConfirm() {
+  document.getElementById('confirmOverlay').innerHTML = '';
+}
+
+function doReset(type) {
+  dismissConfirm();
+  if (type === 'runes') {
+    resetRunes();
+    showToast('Rune inventory reset');
+  } else {
+    resetQuests();
+    showToast('Quest progress reset');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST NOTIFICATIONS
+// ═══════════════════════════════════════════════════
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════
+// EXPORT / IMPORT
+// ═══════════════════════════════════════════════════
+function exportData() {
+  const data = {
+    version: 1,
+    exportDate: new Date().toISOString(),
+    runes: runeInventory,
+    quests: questCompletion,
+    zones: zoneCompletion
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'd2r_progress_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Progress exported!');
+}
+
+function handleImportFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.runes) { runeInventory = data.runes; saveRunes(); }
+      if (data.quests) { questCompletion = data.quests; saveQuests(); }
+      if (data.zones) { zoneCompletion = data.zones; saveZones(); }
+      renderRuneGrid();
+      renderRunewords();
+      renderQuestTracker();
+      // Re-render zone checkmarks
+      document.querySelectorAll('.zone-check').forEach((check, i) => {
+        const zoneId = 'zone_' + i;
+        const checked = zoneCompletion[zoneId] || false;
+        check.classList.toggle('checked', checked);
+        check.textContent = checked ? '✓' : '';
+        check.setAttribute('aria-checked', checked);
+      });
+      showToast('Progress imported!');
+    } catch(err) {
+      showToast('Invalid file format');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ═══════════════════════════════════════════════════
+// CUBE RECIPES RENDERER
+// ═══════════════════════════════════════════════════
+function renderCubeRecipes() {
+  const list = document.getElementById('cubeRecipeList');
+  let html = '';
+  CUBE_RECIPES.forEach(cat => {
+    html += `<div class="cube-category">${cat.category}</div>`;
+    cat.recipes.forEach(r => {
+      html += `<div class="cube-recipe">
+        <div class="cube-recipe-name">${r.name}</div>
+        <div class="cube-recipe-formula">${r.formula}</div>
+        <div class="cube-recipe-result">→ ${r.result}</div>
+      </div>`;
+    });
+  });
+  list.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════
+// MERCENARY GUIDE RENDERER
+// ═══════════════════════════════════════════════════
+function renderMercGuide() {
+  const list = document.getElementById('mercList');
+  list.innerHTML = MERCS.map(m => `<div class="merc-card">
+    <div class="merc-act">Act ${m.act} — ${m.type}</div>
+    <div class="merc-name">${m.name}</div>
+    <div class="merc-desc">${m.desc}</div>
+    <div class="merc-aura">Auras/Skills: ${m.auras}</div>
+    ${m.recommended ? '<span class="merc-recommended">★ Recommended</span>' : ''}
+  </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// BREAKPOINT TABLES RENDERER
+// ═══════════════════════════════════════════════════
+function renderBreakpoints() {
+  const list = document.getElementById('bpList');
+  let html = '';
+
+  // FCR
+  html += `<div class="bp-section-title">${BREAKPOINTS.fcr.title}</div>`;
+  html += '<table class="bp-table"><thead><tr><th>Class</th><th>Breakpoints</th></tr></thead><tbody>';
+  BREAKPOINTS.fcr.classes.forEach(c => {
+    html += `<tr><td style="color:var(--bone-white);white-space:nowrap">${c.name}</td><td>${c.bps}</td></tr>`;
+  });
+  html += '</tbody></table>';
+
+  // FHR
+  html += `<div class="bp-section-title">${BREAKPOINTS.fhr.title}</div>`;
+  html += '<table class="bp-table"><thead><tr><th>Class</th><th>Breakpoints</th></tr></thead><tbody>';
+  BREAKPOINTS.fhr.common.forEach(c => {
+    html += `<tr><td style="color:var(--bone-white);white-space:nowrap">${c.name}</td><td>${c.bps}</td></tr>`;
+  });
+  html += '</tbody></table>';
+
+  // IAS
+  html += `<div class="bp-section-title">${BREAKPOINTS.ias.title}</div>`;
+  html += `<div style="padding:4px 8px;font-size:10px;color:var(--text-dim);line-height:1.5">${BREAKPOINTS.ias.note}</div>`;
+  html += '<table class="bp-table"><thead><tr><th>Weapon</th><th>Note</th></tr></thead><tbody>';
+  BREAKPOINTS.ias.examples.forEach(c => {
+    html += `<tr><td style="color:var(--bone-white);white-space:nowrap">${c.name}</td><td>${c.bps}</td></tr>`;
+  });
+  html += '</tbody></table>';
+
+  list.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════
+// KEYBOARD NAVIGATION
+// ═══════════════════════════════════════════════════
+document.addEventListener('keydown', function(e) {
+  // Rune grid keyboard support (Enter/Space to activate focused rune cell)
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rune-cell')) {
+    e.preventDefault();
+    const runeId = e.target.dataset.rune;
+    if (runeId) addRune(runeId);
+  }
+});
+
+// ═══════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════
 loadState();
 renderRuneGrid();
 renderRunewords();
 renderQuestTracker();
+renderCubeRecipes();
+renderMercGuide();
+renderBreakpoints();
+addZoneCheckmarks();
+setupActObserver();
 </script>
 </body>
 </html>

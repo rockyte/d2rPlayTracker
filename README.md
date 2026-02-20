@@ -14,17 +14,21 @@ A complete, self-contained HTML walkthrough for Diablo II: Resurrected Normal di
 - Color-coded quest types: mandatory, important rewards, and optional
 - Waypoint locations marked throughout
 - Boss fight strategies for Andariel, Duriel, Mephisto, Diablo, and Baal
+- **Inline zone checkmarks** to track your exact position in the walkthrough
+- **Expand/Collapse All** button for quick navigation
 
 ### ✅ Quest Tracker (Right Sidebar)
 - 22 quests across all 5 acts with clickable checkboxes
 - Progress bar showing overall completion percentage
 - Organized by act with color-coded headers
 - State persists in localStorage between sessions
+- **Confirmation dialog** before resetting progress
 
 ### 🔶 Rune Inventory (Left Sidebar)
 - Grid of 20 low-level runes (El through Lem)
 - Click to collect, hover for +/- controls
 - Tracks count per rune type
+- **Rune upgrade indicator** — when you have 3+ of a rune, an upgrade button appears (3-to-1 Cube recipe)
 - Persistent storage
 
 ### ⚔️ Runeword Builder (Left Sidebar)
@@ -33,9 +37,36 @@ A complete, self-contained HTML walkthrough for Diablo II: Resurrected Normal di
 - Real-time "Can Craft" / "Need Runes" status based on your rune inventory
 - Includes: Steel, Stealth, Leaf, Ancient's Pledge, Spirit, Lore, Insight, Rhyme, and more
 
+### 🧊 Cube Recipe Quick-Reference (Left Sidebar)
+- Rune upgrade recipes (3-to-1 for El through Shael)
+- Socket recipes for weapons, armor, helms, and shields
+- Gem upgrades and useful recipes (rerolls, rejuvs, Token of Absolution)
+
+### 🗡️ Mercenary Guide (Left Sidebar)
+- All 4 mercenary types with auras and abilities
+- Act 2 Desert Mercenary highlighted as recommended pick
+- Detailed descriptions of strengths and use cases
+
+### ⚡ Breakpoint Tables (Left Sidebar)
+- FCR (Faster Cast Rate) breakpoints for all 7 classes
+- FHR (Faster Hit Recovery) breakpoints for common classes
+- IAS (Increased Attack Speed) notes for common weapon types
+
+### 💾 Save / Load Progress (Left Sidebar)
+- **Export** all progress (runes, quests, zone checkmarks) as a JSON file
+- **Import** a previously exported file to restore progress
+- Transfer data between devices or back up before clearing browser data
+
 ### 🎬 Embedded Video Guides
 - MrLlamaSC beginner tutorials and map knowledge guides
 - Expandable YouTube embeds integrated into each act
+
+### 🔝 UX Polish
+- **Scroll-to-top button** — floating button appears after scrolling down
+- **Active act highlighting** — the act nav bar highlights the act you're currently viewing
+- **Reset confirmations** — confirmation dialogs prevent accidental data loss
+- **Toast notifications** — subtle feedback for actions (exports, upgrades, resets)
+- **Accessibility** — ARIA labels, keyboard navigation (Tab, Enter, Space) for rune grid, quest checkboxes, and zone checkmarks
 
 ## Runewords Included
 
@@ -69,8 +100,11 @@ Just open `D2R_Interactive_Guide.html` in any modern browser. No server, no buil
 
 - **Single file** — all HTML, CSS, and JavaScript in one file
 - **Zero dependencies** — no frameworks, no npm, no build tools
-- **Persistent state** — uses `localStorage` for rune inventory and quest progress
+- **Persistent state** — uses `localStorage` for rune inventory, quest progress, and zone checkmarks
+- **Export/Import** — JSON-based backup and restore for all progress data
 - **Responsive** — 3-column layout on desktop, mobile sidebar toggles on smaller screens
+- **Accessible** — ARIA attributes, keyboard navigation, focus management
+- **IntersectionObserver** — active act highlighting as you scroll
 - **Google Fonts** — Cinzel (headings), Crimson Text (body), JetBrains Mono (UI elements)
 
 ## Credits
