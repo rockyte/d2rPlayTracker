@@ -201,6 +201,14 @@
     transition: all 0.2s;
   }
 
+  .qt-npc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    line-height: 1.4;
+    margin-top: 1px;
+  }
+
   .qt-reward {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
@@ -1305,8 +1313,8 @@
         <div class="zone-step has-quest"><div class="zone-path">Dry Hills <span class="arrow">→</span> Halls of the Dead Lv1-3</div><div class="zone-name">Halls of the Dead</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q2a: Horadric Staff — Cube</span></div><div class="quest-body">Find the <strong>Horadric Cube</strong> in golden chest on Level 3.</div><div class="quest-reward">Horadric Cube (keep forever!)</div></div></div>
         <div class="zone-step has-waypoint"><div class="zone-path">Dry Hills <span class="arrow">→</span> Far Oasis</div><div class="zone-name">Far Oasis <span class="wp-badge">Waypoint</span></div><div class="zone-desc">Maggot Lair entrance is here.</div></div>
         <div class="zone-step has-quest"><div class="zone-path">Far Oasis <span class="arrow">→</span> Maggot Lair Lv1-3</div><div class="zone-name">Maggot Lair</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q2b: Staff of Kings</span></div><div class="quest-body">Kill <strong>Coldworm</strong> on Level 3, grab <strong>Staff of Kings</strong> from golden chest.</div><div class="quest-reward">Staff of Kings</div></div></div>
-        <div class="zone-step has-waypoint has-quest"><div class="zone-path">Far Oasis <span class="arrow">→</span> Lost City <span class="arrow">→</span> Valley of Snakes <span class="arrow">→</span> Claw Viper Temple</div><div class="zone-name">Lost City <span class="wp-badge">Waypoint</span> → Claw Viper Temple</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q2c: Viper Amulet → Assemble Staff</span></div><div class="quest-body">Destroy altar on Claw Viper Temple Lv2 → <strong>Amulet of the Viper</strong>. Cube: Staff + Amulet → <strong>Horadric Staff</strong>.</div><div class="quest-reward">Horadric Staff complete</div></div></div>
-        <div class="zone-step has-waypoint"><div class="zone-path">Lut Gholein <span class="arrow">→</span> Palace (talk to Jerhyn) <span class="arrow">→</span> Cellar Lv1-3 <span class="arrow">→</span> Arcane Sanctuary</div><div class="zone-name">Arcane Sanctuary <span class="wp-badge">Waypoint</span></div><div class="zone-desc">Floating magical realm. 4 branching paths — Summoner is at end of one.</div></div>
+        <div class="zone-step has-waypoint has-quest"><div class="zone-path">Far Oasis <span class="arrow">→</span> Lost City <span class="arrow">→</span> Valley of Snakes <span class="arrow">→</span> Claw Viper Temple</div><div class="zone-name">Lost City <span class="wp-badge">Waypoint</span> → Claw Viper Temple</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q2c: Viper Amulet → Assemble Staff</span></div><div class="quest-body">Destroy altar on Claw Viper Temple Lv2 → <strong>Amulet of the Viper</strong>. Cube: Staff + Amulet → <strong>Horadric Staff</strong>.</div><div class="quest-reward">Horadric Staff complete</div></div><div class="quest-card optional"><div class="quest-header"><span class="quest-tag optional">Optional</span><span class="quest-title-text">Q3: Tainted Sun</span></div><div class="quest-body">When you enter the Lost City the sky goes dark — Drognan (Lut Gholein) gives you this quest. Destroying the altar in Claw Viper Temple Lv2 restores the sun and completes both quests simultaneously.</div><div class="quest-reward">Amulet of the Viper (also needed for the Horadric Staff)</div></div></div>
+        <div class="zone-step has-waypoint has-quest"><div class="zone-path">Lut Gholein <span class="arrow">→</span> Palace (talk to Jerhyn) <span class="arrow">→</span> Cellar Lv1-3 <span class="arrow">→</span> Arcane Sanctuary</div><div class="zone-name">Arcane Sanctuary <span class="wp-badge">Waypoint</span></div><div class="zone-desc">Floating magical realm. 4 branching paths — Summoner is at end of one.</div><div class="quest-card important"><div class="quest-header"><span class="quest-tag important">Important</span><span class="quest-title-text">Q4: Arcane Sanctuary</span></div><div class="quest-body">Talk to <strong>Jerhyn</strong> in the palace — he unlocks access to the Palace Cellar. Descend 3 levels to find the glowing portal into the Arcane Sanctuary.</div><div class="quest-reward">Access to Canyon of the Magi via Arcane Sanctuary</div></div></div>
         <div class="zone-step has-quest"><div class="zone-path">Arcane Sanctuary <span class="arrow">→</span> end of one path</div><div class="zone-name">The Summoner</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q4: The Summoner</span></div><div class="quest-body">Kill <strong>The Summoner</strong>. Opens portal to Canyon of the Magi. Missing symbol = True Tomb.</div><div class="quest-reward">Portal + True Tomb revealed</div></div></div>
         <div class="zone-step has-waypoint"><div class="zone-path">Canyon of the Magi <span class="arrow">→</span> True Tomb</div><div class="zone-name">Canyon of the Magi <span class="wp-badge">Waypoint</span></div></div>
         <div class="zone-step boss-zone"><div class="zone-name" style="color:var(--blood-red)">⚔ BOSS: Duriel — Tal Rasha's Chamber</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q5: The Seven Tombs</span></div><div class="quest-body">Place Horadric Staff in orifice. <strong>Duriel</strong> charges immediately — devastating cold/physical. Hardest Normal boss.</div><div class="quest-reward">Talk to Tyrael → Meshif → Sail to Act 3</div><div class="quest-tip">Tip: Drink 5-6 thawing potions before entering (stack duration). Fill belt with healing potions.</div></div></div>
@@ -1323,7 +1331,7 @@
       <div class="act-body">
         <div class="zone-step has-waypoint has-quest"><div class="zone-path">Kurast Docks <span class="arrow">→</span> Spider Forest</div><div class="zone-name">Spider Forest <span class="wp-badge">Waypoint</span></div><div class="quest-card important"><div class="quest-header"><span class="quest-tag important">Important</span><span class="quest-title-text">Q1: The Golden Bird</span></div><div class="quest-body">Kill any unique monster → drops <strong>Jade Figurine</strong> → Cain → Meshif → Cain → Alkor → Potion of Life.</div><div class="quest-reward">+20 max Life permanently</div></div></div>
         <div class="zone-step has-quest"><div class="zone-path">Spider Forest <span class="arrow">→</span> Spider Cavern</div><div class="zone-name">Spider Cavern</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q3a: Khalim's Eye</span></div><div class="quest-body">Golden chest inside Spider Cavern.</div><div class="quest-reward">Khalim's Eye (1/4)</div></div></div>
-        <div class="zone-step has-waypoint"><div class="zone-path">Spider Forest <span class="arrow">→</span> Great Marsh <span class="arrow">→</span> Flayer Jungle</div><div class="zone-name">Flayer Jungle <span class="wp-badge">Waypoint</span></div><div class="zone-desc">Dense jungle. Flayer Dungeon entrance is a stairway down.</div></div>
+        <div class="zone-step has-waypoint has-quest"><div class="zone-path">Spider Forest <span class="arrow">→</span> Great Marsh <span class="arrow">→</span> Flayer Jungle</div><div class="zone-name">Flayer Jungle <span class="wp-badge">Waypoint</span></div><div class="zone-desc">Dense jungle. Flayer Dungeon entrance is a stairway down.</div><div class="quest-card optional"><div class="quest-header"><span class="quest-tag optional">Optional</span><span class="quest-title-text">Q2: Blade of the Old Religion</span></div><div class="quest-body">Find the <strong>Gidbinn</strong> — a sacred Skatsimi blade — hidden somewhere in the Flayer Jungle. Return it to <strong>Hratli</strong>, then speak with <strong>Ormus</strong> for your reward.</div><div class="quest-reward">Magic ring from Ormus</div></div></div>
         <div class="zone-step has-quest"><div class="zone-path">Flayer Jungle <span class="arrow">→</span> Flayer Dungeon Lv1-3</div><div class="zone-name">Flayer Dungeon</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q3b: Khalim's Brain</span></div><div class="quest-body">Golden chest on Flayer Dungeon Level 3.</div><div class="quest-reward">Khalim's Brain (2/4)</div></div></div>
         <div class="zone-step has-waypoint"><div class="zone-path">Flayer Jungle <span class="arrow">→</span> Lower Kurast <span class="arrow">→</span> Kurast Bazaar</div><div class="zone-name">Lower Kurast <span class="wp-badge">WP</span> &amp; Kurast Bazaar <span class="wp-badge">WP</span></div></div>
         <div class="zone-step has-quest"><div class="zone-path">Kurast Bazaar <span class="arrow">→</span> Sewers Lv1-2</div><div class="zone-name">Kurast Sewers</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q3c: Khalim's Heart</span></div><div class="quest-body">Golden chest in Sewers Level 2.</div><div class="quest-reward">Khalim's Heart (3/4)</div></div></div>
@@ -1359,10 +1367,11 @@
       </div>
       <div class="act-body">
         <div class="video-section"><div class="video-section-header" onclick="toggleVideo(this)"><span class="video-icon">🎬</span><span class="video-label">MrLlamaSC</span><span class="video-title">Maphack in Your Mind — Map Knowledge</span><span class="video-toggle">▶</span></div><div class="video-embed"><iframe src="https://www.youtube.com/embed/aA7GalPe_EE" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="zone-step has-quest"><div class="zone-path">Harrogath <span class="arrow">→</span> Bloody Foothills</div><div class="zone-name">Bloody Foothills</div><div class="quest-card optional"><div class="quest-header"><span class="quest-tag optional">Optional</span><span class="quest-title-text">Q1: Siege on Harrogath</span></div><div class="quest-body">Kill <strong>Shenk the Overseer</strong>.</div><div class="quest-reward">Larzuk reward</div></div></div>
+        <div class="zone-step has-quest"><div class="zone-path">Harrogath <span class="arrow">→</span> Bloody Foothills</div><div class="zone-name">Bloody Foothills</div><div class="quest-card optional"><div class="quest-header"><span class="quest-tag optional">Optional</span><span class="quest-title-text">Q1: Siege on Harrogath</span></div><div class="quest-body">Kill <strong>Shenk the Overseer</strong> at the far end of the Foothills. Return to Larzuk.</div><div class="quest-reward">Larzuk sockets one item of your choice (save for a runeword base!)</div></div></div>
         <div class="zone-step has-waypoint has-quest"><div class="zone-path">Bloody Foothills <span class="arrow">→</span> Frigid Highlands</div><div class="zone-name">Frigid Highlands <span class="wp-badge">Waypoint</span></div><div class="quest-card important"><div class="quest-header"><span class="quest-tag important">Important</span><span class="quest-title-text">Q2: Rescue on Mount Arreat</span></div><div class="quest-body">Free <strong>15 barbarian prisoners</strong> from cages. Return to Qual-Kehk.</div><div class="quest-reward">Runes: Ral + Ort + Tal (Ancient's Pledge)</div></div></div>
-        <div class="zone-step has-quest"><div class="zone-path">Frigid Highlands <span class="arrow">→</span> Nihlathak's Temple <span class="arrow">→</span> Halls of Vaught</div><div class="zone-name">Halls of Vaught</div><div class="quest-card important"><div class="quest-header"><span class="quest-tag important">Important</span><span class="quest-title-text">Q3: Prison of Ice</span></div><div class="quest-body">Kill <strong>Nihlathak</strong>. He uses Corpse Explosion — very dangerous.</div><div class="quest-reward">Larzuk adds socket to an item (SAVE THIS!)</div></div></div>
-        <div class="zone-step has-waypoint"><div class="zone-path">Frigid Highlands <span class="arrow">→</span> Arreat Plateau <span class="arrow">→</span> Crystalline Passage <span class="arrow">→</span> Glacial Trail <span class="arrow">→</span> Frozen Tundra <span class="arrow">→</span> Ancients' Way</div><div class="zone-name">The Mountain Path <span class="wp-badge">WP</span> × multiple</div><div class="zone-desc">Long zone sequence. Waypoints in Crystalline Passage, Glacial Trail, Frozen Tundra, Ancients' Way.</div></div>
+        <div class="zone-step has-quest"><div class="zone-path">Crystalline Passage <span class="arrow">→</span> Frozen River</div><div class="zone-name">Frozen River</div><div class="quest-card important"><div class="quest-header"><span class="quest-tag important">Important</span><span class="quest-title-text">Q3: Prison of Ice</span></div><div class="quest-body">Find <strong>Anya</strong> frozen in a portal in the Frozen River. Retrieve the <strong>Scroll of Resistance</strong> from the area and bring it to <strong>Malah</strong> to free her.</div><div class="quest-reward">+10 All Resistances (per difficulty) + Personalized item from Anya</div></div></div>
+        <div class="zone-step has-quest"><div class="zone-path">Frigid Highlands <span class="arrow">→</span> Nihlathak's Temple <span class="arrow">→</span> Halls of Vaught</div><div class="zone-name">Halls of Vaught</div><div class="quest-card optional"><div class="quest-header"><span class="quest-tag optional">Optional</span><span class="quest-title-text">Q4: Betrayal of Harrogath</span></div><div class="quest-body">Hunt down <strong>Nihlathak</strong>, who betrayed Harrogath to Baal's army. He uses devastating <strong>Corpse Explosion</strong> — avoid standing near corpses.</div><div class="quest-reward">Unique item drops from Nihlathak</div><div class="quest-tip">Tip: Use cold to slow him. Re-enter Halls of Vaught if needed — he has a set spawn room.</div></div></div>
+        <div class="zone-step has-waypoint"><div class="zone-path">Frigid Highlands <span class="arrow">→</span> Arreat Plateau <span class="arrow">→</span> Crystalline Passage <span class="arrow">→</span> Glacial Trail <span class="arrow">→</span> Frozen Tundra <span class="arrow">→</span> Ancients' Way</div><div class="zone-name">The Mountain Path <span class="wp-badge">WP</span> × multiple</div><div class="zone-desc">Long zone sequence. Waypoints in Crystalline Passage, Glacial Trail, Frozen Tundra, Ancients' Way. <strong>Frozen River</strong> branches off Crystalline Passage (Prison of Ice quest — Anya is here).</div></div>
         <div class="zone-step has-quest"><div class="zone-path">Ancients' Way <span class="arrow">→</span> Arreat Summit</div><div class="zone-name">Arreat Summit</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q5: Rite of Passage (Ancients)</span></div><div class="quest-body">Fight <strong>Madawc, Talic, Korlic</strong>. No town portals! Re-activate altar to re-roll enchantments.</div><div class="quest-reward">Access to Worldstone Keep</div></div></div>
         <div class="zone-step has-waypoint"><div class="zone-path">Arreat Summit <span class="arrow">→</span> Worldstone Keep Lv1-3 <span class="arrow">→</span> Throne of Destruction</div><div class="zone-name">Worldstone Keep <span class="wp-badge">Waypoint (Lv2)</span></div></div>
         <div class="zone-step boss-zone"><div class="zone-name" style="color:var(--blood-red)">⚔ FINAL BOSS: Baal — Throne of Destruction</div><div class="quest-card mandatory"><div class="quest-header"><span class="quest-tag mandatory">Mandatory</span><span class="quest-title-text">Q6: Eve of Destruction</span></div><div class="quest-body"><strong>5 waves</strong> of monsters, then follow Baal through portal to <strong>Worldstone Chamber</strong>. Kill Baal. Talk to Tyrael.</div><div class="quest-reward">🎉 Normal complete! Nightmare unlocked!</div><div class="quest-tip">Tip: Wave 5 (Lister's pack) is often harder than Baal. Clear carefully before entering portal.</div></div></div>
@@ -1444,28 +1453,38 @@ const RUNEWORDS = [
 ];
 
 const QUESTS = [
-  { id:'q1_1', act:1, name:'Den of Evil', reward:'+1 Skill Point + Respec' },
-  { id:'q1_2', act:1, name:"Sisters' Burial Grounds", reward:'Free Rogue merc' },
-  { id:'q1_3', act:1, name:'Search for Cain', reward:'Free identification' },
-  { id:'q1_4', act:1, name:'Forgotten Tower', reward:'Countess rune drops' },
-  { id:'q1_5', act:1, name:'Tools of the Trade', reward:'Charsi Imbue' },
-  { id:'q1_6', act:1, name:'Sisters to the Slaughter', reward:'Kill Andariel → Act 2' },
-  { id:'q2_1', act:2, name:"Radament's Lair", reward:'+1 Skill Point' },
-  { id:'q2_2', act:2, name:'Horadric Staff', reward:'Horadric Cube + Staff' },
-  { id:'q2_3', act:2, name:'The Summoner', reward:'True Tomb revealed' },
-  { id:'q2_4', act:2, name:'The Seven Tombs', reward:'Kill Duriel → Act 3' },
-  { id:'q3_1', act:3, name:'The Golden Bird', reward:'+20 max Life' },
-  { id:'q3_2', act:3, name:"Khalim's Will", reward:'Access Durance' },
-  { id:'q3_3', act:3, name:"Lam Esen's Tome", reward:'+5 Stat Points' },
-  { id:'q3_4', act:3, name:'The Guardian', reward:'Kill Mephisto → Act 4' },
-  { id:'q4_1', act:4, name:'Fallen Angel (Izual)', reward:'+2 Skill Points!' },
-  { id:'q4_2', act:4, name:"Hell's Forge", reward:'Gems + Runes' },
-  { id:'q4_3', act:4, name:"Terror's End", reward:'Kill Diablo → Act 5' },
-  { id:'q5_1', act:5, name:'Siege on Harrogath', reward:'Larzuk reward' },
-  { id:'q5_2', act:5, name:'Rescue on Mt. Arreat', reward:'Ancient\'s Pledge runes' },
-  { id:'q5_3', act:5, name:'Prison of Ice', reward:'Larzuk socket quest!' },
-  { id:'q5_4', act:5, name:'Rite of Passage', reward:'Access Worldstone Keep' },
-  { id:'q5_5', act:5, name:'Eve of Destruction', reward:'Kill Baal! 🎉' },
+  // ACT 1
+  { id:'q1_1', act:1, name:'Den of Evil', npc:'Akara', reward:'+1 Skill Point + Respec' },
+  { id:'q1_2', act:1, name:"Sisters' Burial Grounds", npc:'Kashya', reward:'Free Rogue mercenary' },
+  { id:'q1_3', act:1, name:'The Forgotten Tower', npc:'Moldy Tome', reward:'Countess rune drops' },
+  { id:'q1_4', act:1, name:'Search for Cain', npc:'Akara', reward:'Free item identification' },
+  { id:'q1_5', act:1, name:'Tools of the Trade', npc:'Charsi', reward:'Charsi Imbue (Normal → Rare)' },
+  { id:'q1_6', act:1, name:'Sisters to the Slaughter', npc:'Deckard Cain', reward:'Kill Andariel → Act 2' },
+  // ACT 2
+  { id:'q2_1', act:2, name:"Radament's Lair", npc:'Atma', reward:'+1 Skill Point' },
+  { id:'q2_2', act:2, name:'The Horadric Staff', npc:'Deckard Cain', reward:'Horadric Staff assembled' },
+  { id:'q2_3', act:2, name:'Tainted Sun', npc:'Drognan', reward:'Amulet of the Viper' },
+  { id:'q2_4', act:2, name:'Arcane Sanctuary', npc:'Jerhyn', reward:'Access to Arcane Sanctuary' },
+  { id:'q2_5', act:2, name:'The Summoner', npc:'Arcane Sanctuary', reward:'True Tomb of Tal Rasha revealed' },
+  { id:'q2_6', act:2, name:'The Seven Tombs', npc:'Horadric Staff', reward:'Kill Duriel → Act 3' },
+  // ACT 3
+  { id:'q3_1', act:3, name:'The Golden Bird', npc:'Meshif / Alkor', reward:'+20 Max Life permanently' },
+  { id:'q3_2', act:3, name:'Blade of the Old Religion', npc:'Hratli', reward:'Magic ring from Ormus' },
+  { id:'q3_3', act:3, name:"Khalim's Will", npc:'Deckard Cain', reward:"Assemble Khalim's Will" },
+  { id:'q3_4', act:3, name:"Lam Esen's Tome", npc:'Alkor', reward:'+5 Stat Points' },
+  { id:'q3_5', act:3, name:'The Blackened Temple', npc:'Alkor', reward:'Access to Durance of Hate' },
+  { id:'q3_6', act:3, name:'The Guardian', npc:'Deckard Cain', reward:'Kill Mephisto → Act 4' },
+  // ACT 4
+  { id:'q4_1', act:4, name:'The Fallen Angel', npc:'Tyrael', reward:'+2 Skill Points!' },
+  { id:'q4_2', act:4, name:"Hell's Forge", npc:'Deckard Cain', reward:'Gems + Runes (up to Sol)' },
+  { id:'q4_3', act:4, name:"Terror's End", npc:'Tyrael', reward:'Kill Diablo → Act 5' },
+  // ACT 5
+  { id:'q5_1', act:5, name:'Siege on Harrogath', npc:'Larzuk', reward:'Larzuk sockets your item' },
+  { id:'q5_2', act:5, name:'Rescue on Mt. Arreat', npc:'Qual-Kehk', reward:"Ral + Ort + Tal (Ancient's Pledge)" },
+  { id:'q5_3', act:5, name:'Prison of Ice', npc:'Malah', reward:'+10 All Resistances (per difficulty)' },
+  { id:'q5_4', act:5, name:'Betrayal of Harrogath', npc:'Anya', reward:'Personalized item from Anya' },
+  { id:'q5_5', act:5, name:'Rite of Passage', npc:'The Ancients', reward:'Access to Worldstone Keep' },
+  { id:'q5_6', act:5, name:'Eve of Destruction', npc:'Tyrael', reward:'Kill Baal — Normal Complete!' },
 ];
 
 const ACT_COLORS = { 1:'var(--act1-color)', 2:'var(--act2-color)', 3:'var(--act3-color)', 4:'var(--act4-color)', 5:'var(--act5-color)' };
@@ -1677,6 +1696,7 @@ function renderQuestTracker() {
       <div class="qt-checkbox">${done ? '✓' : ''}</div>
       <div class="qt-info">
         <div class="qt-name">${q.name}</div>
+        <div class="qt-npc">📜 ${q.npc}</div>
         <div class="qt-reward">${q.reward}</div>
       </div>
     </div>`;
